@@ -40,4 +40,16 @@ if [ ! -e "$repo" ]; then
 fi
 apk update
 apk add cudy-proxy
+"$root/etc/init.d/rpcd" restart
+registered=0
+attempt=0
+while [ "$attempt" -lt 15 ]; do
+	if ubus list cudy-proxy >/dev/null 2>&1; then
+		registered=1
+		break
+	fi
+	attempt=$((attempt + 1))
+	sleep 1
+done
+[ "$registered" = 1 ] || { echo 'The package was installed, but its LuCI API did not start. Check rpcd or reboot the router.' >&2; exit 1; }
 echo 'Transparent Proxy installed. Open Services → Transparent Proxy in LuCI.'
