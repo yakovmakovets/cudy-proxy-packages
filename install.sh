@@ -39,7 +39,7 @@ if [ ! -e "$repo" ]; then
 	printf '%s\n' "$url" > "$repo"
 fi
 apk update
-apk add 'cudy-proxy>=0.1.0-r129'
+apk add 'cudy-proxy>=0.1.0-r131'
 "$root/etc/init.d/rpcd" restart
 registered=0
 attempt=0
